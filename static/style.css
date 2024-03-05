@@ -145,3 +145,12 @@ body.loggedin {
   padding: 5px;
   margin: 0 0 10px 0;
 }
+
+.welcome-page {
+    background-image: url('../static/home_bg.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: center;
+    height: 100vh; 
+}

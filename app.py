@@ -5,7 +5,6 @@ from datetime import datetime
 from admin import admin_page
 from staff import staff_page
 
-
 from mysql.connector import FieldType
 import mysql.connector
 import connect
@@ -130,5 +129,6 @@ def logout():
    session.pop('username', None)
    # Redirect to login page
    return redirect(url_for('login'))
+
 if __name__ == '__main__':
     app.run(debug=True)
