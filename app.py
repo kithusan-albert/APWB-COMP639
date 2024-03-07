@@ -88,13 +88,13 @@ def register():
         elif len(password) < 8:
             msg = 'Password must be at least 8 characters long!'
         elif not any(char.isupper() for char in password):
-            msg = 'Password must contain at least one uppercase letter!'
+            msg = 'Password must include at least one uppercase letter, one lowercase letter, one digit, and one special character.'
         elif not any(char.islower() for char in password):
-            msg = 'Password must contain at least one lowercase letter!'
+            msg = 'Password must include at least one uppercase letter, one lowercase letter, one digit, and one special character.'
         elif not any(char.isdigit() for char in password):
-            msg = 'Password must contain at least one digit!'
+            msg = 'Password must include at least one uppercase letter, one lowercase letter, one digit, and one special character.'
         elif not any(char in string.punctuation for char in password):
-            msg = 'Password must contain at least one special character!'
+            msg = 'Password must include at least one uppercase letter, one lowercase letter, one digit, and one special character.'
         else:
             # Account doesnt exists and the form data is valid, now insert new account into accounts table
             hashed = hashing.hash_value(password, salt='abcd')
