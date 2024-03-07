@@ -79,28 +79,34 @@ def register():
         # If account exists show error and validation checks
         if account:
             msg = 'Account already exists!'
-        elif not re.match(r'[^@]+@[^@]+\.[^@]+', email):
-            msg = 'Invalid email address!'
-        elif not re.match(r'[A-Za-z0-9]+', username):
-            msg = 'Username must contain only characters and numbers!'
-        elif not username or not password or not email:
-            msg = 'Please fill out the form!'
-        elif len(password) < 8:
-            msg = 'Password must be at least 8 characters long!'
-        elif not any(char.isupper() for char in password):
-            msg = 'Password must include at least one uppercase letter, one lowercase letter, one digit, and one special character.'
-        elif not any(char.islower() for char in password):
-            msg = 'Password must include at least one uppercase letter, one lowercase letter, one digit, and one special character.'
-        elif not any(char.isdigit() for char in password):
-            msg = 'Password must include at least one uppercase letter, one lowercase letter, one digit, and one special character.'
-        elif not any(char in string.punctuation for char in password):
-            msg = 'Password must include at least one uppercase letter, one lowercase letter, one digit, and one special character.'
         else:
-            # Account doesnt exists and the form data is valid, now insert new account into accounts table
-            hashed = hashing.hash_value(password, salt='abcd')
-            cursor.execute('INSERT INTO secureaccount VALUES (NULL, %s, %s, %s, %s)', (username, hashed, email,'user'))
-            connection.commit()
-            msg = 'You have successfully registered!'
+            # Check if email exists
+            cursor.execute('SELECT * FROM secureaccount WHERE email = %s', (email,))
+            email_account = cursor.fetchone()
+            if email_account:
+                msg = 'Email address already exists!'
+            elif not re.match(r'[^@]+@[^@]+\.[^@]+', email):
+                msg = 'Invalid email address!'
+            elif not re.match(r'[A-Za-z0-9]+', username):
+                msg = 'Username must contain only characters and numbers!'
+            elif not username or not password or not email:
+                msg = 'Please fill out the form!'
+            elif len(password) < 8:
+                msg = 'Password must be at least 8 characters long!'
+            elif not any(char.isupper() for char in password):
+                msg = 'Password must include at least one uppercase letter, one lowercase letter, one digit, and one special character.'
+            elif not any(char.islower() for char in password):
+                msg = 'Password must include at least one uppercase letter, one lowercase letter, one digit, and one special character.'
+            elif not any(char.isdigit() for char in password):
+                msg = 'Password must include at least one uppercase letter, one lowercase letter, one digit, and one special character.'
+            elif not any(char in string.punctuation for char in password):
+                msg = 'Password must include at least one uppercase letter, one lowercase letter, one digit, and one special character.'
+            else:
+                # Account doesnt exists and the form data is valid, now insert new account into accounts table
+                hashed = hashing.hash_value(password, salt='abcd')
+                cursor.execute('INSERT INTO secureaccount VALUES (NULL, %s, %s, %s, %s)', (username, hashed, email,'user'))
+                connection.commit()
+                msg = 'You have successfully registered!'
     elif request.method == 'POST':
         # Form is empty... (no POST data)
         msg = 'Please fill out the form!'
