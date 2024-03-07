@@ -8,7 +8,8 @@ from staff import staff_page
 from mysql.connector import FieldType
 import mysql.connector
 import connect
-import re
+import re, string
+
 
 app = Flask(__name__)
 hashing = Hashing(app)  #create an instance of hashing
@@ -84,6 +85,16 @@ def register():
             msg = 'Username must contain only characters and numbers!'
         elif not username or not password or not email:
             msg = 'Please fill out the form!'
+        elif len(password) < 8:
+            msg = 'Password must be at least 8 characters long!'
+        elif not any(char.isupper() for char in password):
+            msg = 'Password must contain at least one uppercase letter!'
+        elif not any(char.islower() for char in password):
+            msg = 'Password must contain at least one lowercase letter!'
+        elif not any(char.isdigit() for char in password):
+            msg = 'Password must contain at least one digit!'
+        elif not any(char in string.punctuation for char in password):
+            msg = 'Password must contain at least one special character!'
         else:
             # Account doesnt exists and the form data is valid, now insert new account into accounts table
             hashed = hashing.hash_value(password, salt='abcd')
