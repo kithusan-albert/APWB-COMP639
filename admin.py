@@ -105,3 +105,32 @@ def account_manage(): # Update logged in profile
         return redirect(url_for('login'))
 
     return render_template('account_manage.html', account=account, msg=msg)
+
+@admin_page.route("/manage/personalinfomanage", methods=['GET', 'POST'])
+def personal_info_manage(): # Update personal info in profile
+    if 'loggedin' in session:
+        # Output message
+        msg = ''
+        
+        if request.method == 'POST':
+             # Get form data
+            first_name = request.form['firstname']
+            last_name = request.form['lastname']
+            address = request.form['address']
+            phone_number = request.form['number']
+            user_id = session['id']
+
+            # Check if all fields are filled
+            if not first_name or not last_name or not address or not phone_number:
+                msg = 'Please fill out all fields!'
+            else:
+                # Update agronomist details
+                cursor = getCursor()
+                cursor.execute('UPDATE agronomists SET first_name = %s, last_name = %s, address = %s, phone_number = %s WHERE account_id = %s', (first_name, last_name, address, phone_number, user_id))
+                connection.commit()
+                msg = 'Personal details updated successfully!'
+    else:
+        # Redirect to login page
+        return redirect(url_for('login'))
+
+    return render_template('personal_info_manage.html', msg=msg)

@@ -10,7 +10,7 @@
     <table>
         <tr>
             <td>Firstname:</td>
-            <td>{{agronomistinfo[2]}}</td>
+            <td>{{ agronomistinfo[2] }}</td>
         </tr> 
         <tr>
             <td>Lastname:</td>
@@ -35,9 +35,9 @@
         <tr>
             <td>Status:</td>
             <td>{{ agronomistinfo[8] }}</td>
-        </tr>
+        </tr> 
         <div class="text-end">      
-            <a href="{{ url_for('admin.account_manage') }}"> <button class="btn btn-primary">Update Profile</button></a>
+            <a href="{{ url_for('admin.personal_info_manage') }}"> <button class="btn btn-primary">Update Information</button></a>
         </div>
     </table>
     

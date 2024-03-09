@@ -119,7 +119,7 @@ def register():
                 #insert black entries for related tables for the new_account_id
                 # Agronomists personal details table
                 cursor.execute('INSERT INTO agronomists (account_id, first_name, last_name, address, email, phone_number, date_joined, status) VALUES (%s, %s, %s, %s, %s, %s, DEFAULT, DEFAULT)', 
-               (new_account_id, 'Firstname not provided', 'Lastname not provided', 'Address not provided', 'Email not provided', 'Number not provided'))
+               (new_account_id, 'Firstname not provided', 'Lastname not provided', 'Address not provided', email, 'Number not provided'))
                 connection.commit()
 
                 # Staff and Admin details table
