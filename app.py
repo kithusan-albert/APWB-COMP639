@@ -11,6 +11,7 @@ import connect
 import re, string
 
 app = Flask(__name__)
+
 hashing = Hashing(app)  #create an instance of hashing
 app.secret_key = '1C367DEFA5BC5DB2388BE99CD686F'
 

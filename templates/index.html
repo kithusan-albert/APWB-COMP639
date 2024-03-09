@@ -26,12 +26,14 @@
             <div class="col-md-6 p-5 rounded-5 w-25 welcome-pad">
                 <h4 class="mb-4">Start by logging in or registering with us.</h4>
                 <div class="form-style">
-                    <form action="{{ url_for('login') }}" method="post">
-                        <div class="form-group pb-3">    
-                            <input class="form-control form-control-lg" type="text" name="username" placeholder="Username" id="username" required>   
+                    <form action="{{ url_for('login') }}" method="post" autocomplete="off">
+                        <div class="form-group pb-3">  
+                            <label for="password" class="form-label">Username:</label>  
+                            <input class="form-control form-control-lg" type="text" name="username" placeholder="Username" id="username" required autocomplete="off">   
                         </div>
                         <div class="form-group pb-3">   
-                            <input class="form-control form-control-lg" type="password" name="password" placeholder="Password" id="password"  required>
+                            <label for="password" class="form-label">Password:</label>
+                            <input class="form-control form-control-lg" type="password" name="password" placeholder="Password" id="password"  required autocomplete="off">
                         </div>
                         <div class="pb-2">
                             {% if msg %}

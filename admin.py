@@ -58,21 +58,20 @@ def profile_manage(): # Update logged in profile
             username = request.form['username']
             email = request.form['email']
             password = request.form['password']
-            id = session['id']
+            user_id = session['id']
 
             # Get logged in users account info
             cursor = getCursor()
-            cursor.execute('SELECT * FROM secureaccount WHERE id = %s', (id,))
+            cursor.execute('SELECT * FROM secureaccount WHERE id = %s', (user_id,))
             account = cursor.fetchone()
             # Get exisiting email address
             cursor.execute('SELECT * FROM secureaccount WHERE email = %s', (email,))
             email_exists = cursor.fetchone()
-            print(email_exists)
             cursor.fetchall() # Fetch all remaining rows in the cursor to avoid "Unread result found" error
 
             if not username or not password or not email:
                 msg = 'Please fill out all fields!'
-            elif email_exists:
+            elif email_exists and email_exists[0] != user_id:
                 msg = 'Email address already exists!'
             elif not re.match(r'[^@]+@[^@]+\.[^@]+', email):
                 msg = 'Invalid email address!'
