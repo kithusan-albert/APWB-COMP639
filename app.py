@@ -10,10 +10,12 @@ import mysql.connector
 import connect
 import re, string
 
-
 app = Flask(__name__)
 hashing = Hashing(app)  #create an instance of hashing
 app.secret_key = '1C367DEFA5BC5DB2388BE99CD686F'
+
+app.register_blueprint(admin_page, url_prefix="/admin")
+app.register_blueprint(staff_page, url_prefix="/staff")
 
 def getCursor():
     global dbconn
@@ -23,9 +25,6 @@ def getCursor():
     database=connect.dbname, autocommit=True)
     dbconn = connection.cursor()
     return dbconn
-
-app.register_blueprint(admin_page, url_prefix="/admin")
-app.register_blueprint(staff_page, url_prefix="/staff")
 
 @app.route('/')
 @app.route('/login/', methods=['GET', 'POST'])
@@ -50,6 +49,8 @@ def login():
                 session['loggedin'] = True
                 session['id'] = account[0]
                 session['username'] = account[1]
+                session['email'] = account[3]
+                session['role'] = account[4]
                 # Redirect to home page
                 return redirect(url_for('home'))
             else:
@@ -126,16 +127,28 @@ def home():
 # http://localhost:5000/profile - this will be the profile page, only accessible for loggedin users
 @app.route('/profile')
 def profile():
-    # Check if user is loggedin
+    # Check if user is logged in
     if 'loggedin' in session:
         # We need all the account info for the user so we can display it on the profile page
         cursor = getCursor()
         cursor.execute('SELECT * FROM secureaccount WHERE id = %s', (session['id'],))
         account = cursor.fetchone()
-        # Show the profile page with account info
-        return render_template('profile.html', account=account)
-    # User is not loggedin redirect to login page
+
+        # Set account in session
+        session['account'] = account
+
+        # Redirect to appropriate page based on user role
+        if session.get('role') == 'user':
+            return render_template('profile.html', account=account)
+        elif session.get('role') == 'admin':
+            return redirect(url_for('admin.admin_manage'))
+        # elif session.get('role') == 'staff':
+        #     return redirect(url_for('admin.staff_manage'))
+        
+    # User is not logged in, redirect to login page
     return redirect(url_for('login'))
+
+
 
 # http://localhost:5000/logout - this will be the logout page
 @app.route('/logout')
@@ -144,6 +157,8 @@ def logout():
    session.pop('loggedin', None)
    session.pop('id', None)
    session.pop('username', None)
+   session.pop('email', None)
+   session.pop('role', None)
    # Redirect to login page
    return redirect(url_for('login'))
 

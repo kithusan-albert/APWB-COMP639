@@ -1,0 +1,29 @@
+{% block content %}
+<h2>Your Profile</h2>
+<div>
+    <p>Your account details are below:</p>
+    <table>
+        <tr>
+            <td>Username:</td>
+            <td>{{ account[1] }}</td>
+        </tr>
+        <tr>
+            <td>Password:</td>
+            <td>{{ account[2] }}</td>
+        </tr>
+        <tr>
+            <td>Email:</td>
+            <td>{{ account[3] }}</td>
+        </tr>
+        <tr>
+            <td>Role:</td>
+            <td>{{ account[4] }}</td>
+        </tr>
+        <div class="text-end">      
+            <a href="{{ url_for('admin.profile_manage') }}"> <button class="btn btn-primary">Update Profile</button></a>
+        </div>
+    </table>
+    
+</div>
+
+{% endblock %}

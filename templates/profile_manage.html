@@ -1,0 +1,25 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<p>Update your account information:</p>
+<form method="POST" action="{{ url_for('admin.profile_manage') }}" autocomplete="off">
+    {% if msg %}
+    <div class="error-message">{{ msg }}</div>
+    {% endif %}
+    
+    <div>
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" value="{{ account[1] }}" autocomplete="off">
+    </div>
+    <div>
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" autocomplete="off">
+    </div>templates/profile_manage.html
+    <div>
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" value="{{ account[3]}}" autocomplete="off">
+    </div>
+    <button class="btn btn-primary" type="submit">Update Profile</button>
+    <a href="{{ url_for('profile') }}"> <button class="btn btn-primary">Back</button></a>
+</form>
+{% endblock %}
