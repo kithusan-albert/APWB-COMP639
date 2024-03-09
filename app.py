@@ -12,6 +12,7 @@ import re, string
 
 app = Flask(__name__)
 
+
 hashing = Hashing(app)  #create an instance of hashing
 app.secret_key = '1C367DEFA5BC5DB2388BE99CD686F'
 
@@ -27,6 +28,7 @@ def getCursor():
     dbconn = connection.cursor()
     return dbconn
 
+# Home page
 @app.route('/')
 @app.route('/login/', methods=['GET', 'POST'])
 def login():
@@ -63,10 +65,10 @@ def login():
     # Show the login form with message (if any)
     return render_template('index.html', msg=msg)
 
-# http://localhost:5000/register - this will be the registration page, we need to use both GET and POST requests
+# Registration page
 @app.route('/register', methods=['GET', 'POST'])
 def register():
-    # Output message if something goes wrong...
+    # Output message
     msg = ''
     # Check if "username", "password" and "email" POST requests exist (user submitted form)
     if request.method == 'POST' and 'username' in request.form and 'password' in request.form and 'email' in request.form:
@@ -106,16 +108,32 @@ def register():
             else:
                 # Account doesnt exists and the form data is valid, now insert new account into accounts table
                 hashed = hashing.hash_value(password, salt='abcd')
-                cursor.execute('INSERT INTO secureaccount VALUES (NULL, %s, %s, %s, %s)', (username, hashed, email,'user'))
+                cursor.execute('INSERT INTO secureaccount VALUES (NULL, %s, %s, %s, DEFAULT)', (username, hashed, email))
                 connection.commit()
+
                 msg = 'You have successfully registered!'
+
+                # Retrieve the id of the inserted row
+                new_account_id = cursor.lastrowid
+
+                #insert black entries for related tables for the new_account_id
+                # Agronomists personal details table
+                cursor.execute('INSERT INTO agronomists (account_id, first_name, last_name, address, email, phone_number, date_joined, status) VALUES (%s, %s, %s, %s, %s, %s, DEFAULT, DEFAULT)', 
+               (new_account_id, 'Firstname not provided', 'Lastname not provided', 'Address not provided', 'Email not provided', 'Number not provided'))
+                connection.commit()
+
+                # Staff and Admin details table
+                cursor.execute('INSERT INTO staff_admin (account_id, staff_number, first_name, last_name, email, phone, position, department, status) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, DEFAULT)',
+               (new_account_id, 0000, 'Firstname not provided', 'Lastname not provided', 'Email not provided', 'Phone not provided', 'Position not provided', 'Department not provided'))
+                connection.commit()            
+
     elif request.method == 'POST':
         # Form is empty... (no POST data)
         msg = 'Please fill out the form!'
     # Show registration form with message (if any)
     return render_template('register.html', msg=msg)
 
-# http://localhost:5000/home - this will be the home page, only accessible for loggedin users
+# Home page, only accessible for loggedin users
 @app.route('/home')
 def home():
     # Check if user is loggedin
@@ -125,7 +143,7 @@ def home():
     # User is not loggedin redirect to login page
     return redirect(url_for('login'))
 
-# http://localhost:5000/profile - this will be the profile page, only accessible for loggedin users
+# Profile page, only accessible for loggedin users
 @app.route('/profile')
 def profile():
     # Check if user is logged in
@@ -134,13 +152,17 @@ def profile():
         cursor = getCursor()
         cursor.execute('SELECT * FROM secureaccount WHERE id = %s', (session['id'],))
         account = cursor.fetchone()
-
         # Set account in session
         session['account'] = account
 
         # Redirect to appropriate page based on user role
         if session.get('role') == 'user':
-            return render_template('profile.html', account=account)
+            # Get user (agronomist) personal details 
+            cursor.execute('SELECT agronomist_id, account_id, first_name, last_name, address, email, phone_number, date_joined, status FROM agronomists WHERE account_id = %s', (session['id'],))
+            agronomistinfo = cursor.fetchone()
+            # print(agronomistinfo)
+            return render_template('profile.html', account=account, agronomistinfo=agronomistinfo )
+        
         elif session.get('role') == 'admin':
             return redirect(url_for('admin.admin_manage'))
         # elif session.get('role') == 'staff':
@@ -149,9 +171,7 @@ def profile():
     # User is not logged in, redirect to login page
     return redirect(url_for('login'))
 
-
-
-# http://localhost:5000/logout - this will be the logout page
+# Logout page
 @app.route('/logout')
 def logout():
     # Remove session data, this will log the user out

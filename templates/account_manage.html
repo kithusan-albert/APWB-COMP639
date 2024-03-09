@@ -5,10 +5,9 @@
 
 {% block content %}
 <h2>Update your account information</h2>
-<form method="POST" action="{{ url_for('admin.profile_manage') }}" autocomplete="off">
+<form method="POST" action="{{ url_for('admin.account_manage') }}" autocomplete="off">
     
     <div class="container mt-3">
-        <form action="{{ url_for('admin.profile_manage') }}" autocomplete="off">
           <div class="mb-3 mt-3">
             <label for="username" class="form-label">Username:</label>
             <input type="text" class="form-control" id="username" name="username" value="{{ account[1] }}" autocomplete="off">

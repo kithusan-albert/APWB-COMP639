@@ -4,4 +4,4 @@ dbuser = "root" #PUT YOUR MySQL username here - usually root
 dbpass = "Yellow_107" #PUT YOUR PASSWORD HERE
 dbhost = "localhost" 
 dbport = "3306"
-dbname = "pythonlogin"
+dbname = "biosecurity"

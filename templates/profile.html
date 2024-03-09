@@ -4,4 +4,43 @@
 
 {% block content %}
 {% include 'profile_details.html' %}
+<h2>Personal Information</h2>
+<div>
+    <p>Your personal details are below:</p>
+    <table>
+        <tr>
+            <td>Firstname:</td>
+            <td>{{agronomistinfo[2]}}</td>
+        </tr> 
+        <tr>
+            <td>Lastname:</td>
+            <td>{{ agronomistinfo[3] }}</td>
+        </tr>
+        <tr>
+            <td>Address:</td>
+            <td>{{ agronomistinfo[4] }}</td>
+        </tr>
+        <tr>
+            <td>Email:</td>
+            <td>{{ agronomistinfo[5] }}</td>
+        </tr>
+        <tr>
+            <td>Phone Number:</td>
+            <td>{{ agronomistinfo[6] }}</td>
+        </tr>
+        <tr>
+            <td>Date Joined:</td>
+            <td>{{ agronomistinfo[7] }}</td>
+        </tr>
+        <tr>
+            <td>Status:</td>
+            <td>{{ agronomistinfo[8] }}</td>
+        </tr>
+        <div class="text-end">      
+            <a href="{{ url_for('admin.account_manage') }}"> <button class="btn btn-primary">Update Profile</button></a>
+        </div>
+    </table>
+    
+</div>
+
 {% endblock %}

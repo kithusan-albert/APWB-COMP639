@@ -47,8 +47,8 @@ def admin_manage():
         return redirect(url_for('login'))
 from flask import redirect, url_for, render_template
 
-@admin_page.route("/manage/profile", methods=['GET', 'POST'])
-def profile_manage(): # Update logged in profile
+@admin_page.route("/manage/accountmanage", methods=['GET', 'POST'])
+def account_manage(): # Update logged in profile
     if 'loggedin' in session:
         # Output message
         msg = ''
@@ -104,4 +104,4 @@ def profile_manage(): # Update logged in profile
         # Redirect to login page
         return redirect(url_for('login'))
 
-    return render_template('profile_manage.html', account=account, msg=msg)
+    return render_template('account_manage.html', account=account, msg=msg)
