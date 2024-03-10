@@ -136,12 +136,23 @@ def register():
 # Home page, only accessible for loggedin users
 @app.route('/home')
 def home():
-    # Check if user is loggedin
+    cursor = getCursor()
+
+    # Check if user is logged in
     if 'loggedin' in session:
-        # User is loggedin show them the home page
-        return render_template('home.html', username=session['username'])
-    # User is not loggedin redirect to login page
-    return redirect(url_for('login'))
+        # User is logged in, show them the home page
+        if session.get('role') == 'User':
+            # Get pest directory details
+            cursor.execute('SELECT agriculture_id, agriculture_item_type, common_name, scientific_name, key_characteristics, biology, impacts, control, image FROM guide')
+            guide_pest_directory = cursor.fetchall()
+            print( guide_pest_directory)
+            return render_template('home.html', username=session['username'], guide_pest_directory=guide_pest_directory)
+     
+    return redirect(url_for('login'))   
+
+    # User is not logged in, redirect to login page
+  
+
 
 # Profile page, only accessible for loggedin users
 @app.route('/profile')
@@ -156,16 +167,16 @@ def profile():
         session['account'] = account
 
         # Redirect to appropriate page based on user role
-        if session.get('role') == 'user':
+        if session.get('role') == 'User':
             # Get user (agronomist) personal details 
             cursor.execute('SELECT agronomist_id, account_id, first_name, last_name, address, email, phone_number, date_joined, status FROM agronomists WHERE account_id = %s', (session['id'],))
             agronomistinfo = cursor.fetchone()
             # print(agronomistinfo)
             return render_template('profile.html', account=account, agronomistinfo=agronomistinfo )
         
-        elif session.get('role') == 'admin':
+        elif session.get('role') == 'Admin':
             return redirect(url_for('admin.admin_manage'))
-        # elif session.get('role') == 'staff':
+        # elif session.get('role') == 'Staff':
         #     return redirect(url_for('admin.staff_manage'))
         
     # User is not logged in, redirect to login page

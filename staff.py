@@ -23,7 +23,7 @@ def getCursor():
 
 @staff_page.route("/")
 def staff_home():
-    if 'loggedin' in session and session.get('role') == 'staff':
+    if 'loggedin' in session and session.get('role') == 'Staff':
         return "<h1>This is the admin home page</h1>"
     else:
         # Redirect to login page
@@ -31,7 +31,7 @@ def staff_home():
 
 @staff_page.route("/addpest")
 def add_Pest():
-    if 'loggedin' in session and session.get('role') == 'staff':
+    if 'loggedin' in session and session.get('role') == 'Staff':
         return "<h1>This is the admin home page</h1>"
     else:
         # Redirect to login page

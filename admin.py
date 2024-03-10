@@ -23,7 +23,7 @@ def getCursor():
 @admin_page.route("/")
 def admin_home():
     # Check if user is logged in and has admin role
-    if 'loggedin' in session and session.get('role') == 'admin':
+    if 'loggedin' in session and session.get('role') == 'Admin':
         return "<h1>This is the admin home page</h1>"
     else:
         # Redirect to login page
@@ -31,7 +31,7 @@ def admin_home():
 
 @admin_page.route("/report")
 def admin_report():
-    if 'loggedin' in session and session.get('role') == 'admin':
+    if 'loggedin' in session and session.get('role') == 'Admin':
         return "<h1>This is the admin home page</h1>"
     else:
         # Redirect to login page
@@ -39,7 +39,7 @@ def admin_report():
 
 @admin_page.route("/manage")
 def admin_manage():
-    if 'loggedin' in session and session.get('role') == 'admin':
+    if 'loggedin' in session and session.get('role') == 'Admin':
         account = session.get('account')
         return render_template(('admin_manage.html'), account=account)
     else:
