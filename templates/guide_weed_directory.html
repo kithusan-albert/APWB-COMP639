@@ -1,35 +1,27 @@
 {% block content %}
 <div class='row'>
-    <h2 class = "pt-0">Weed Directory</h2>
-    <div class='row'>
-        {% for weeditem in guide_weed_directory %}
-          <!-- Card for each item -->
-        <div class='col-lg-4 col-md-6 col-sm-12 mb-3'>
-            <div class="card h-100">
-                <!-- Image and clickable link -->
-                <a href="{{ url_for('view_guide_details', agriculture_id=weeditem[0]) }}">
-                <img class="card-img-top" src="static/guide/{{ weeditem[8] }}">
-                </a>
-                <div class="card-body d-flex flex-column">
-                    <h5 class="card-title">{{ weeditem[2] }}</h5>
-                    <h6 class="card-subtitle mb-2 text-muted">Scientific Name: {{ weeditem[3] }}</h6>
-                    <p class="card-subtitle mb-2 text-muted">Type: {{ weeditem[1]}}</p>
-                    <a href="{{ url_for('view_guide_details', agriculture_id=weeditem[0]) }}" class="btn btn-primary d-block mb-2">View</a>
-                    <!-- Display edit button if user is logged in and has role 'Staff' or 'Admin' -->
-                    {% if 'loggedin' in session and session.get('role') in ['Admin', 'Staff'] %}
-                    <!-- Pass to manage route with  agriculture_id  -->
-                    <a href="{{ url_for('staff.guide_manage', agriculture_id=weeditem[0]|int) }}" class="btn btn-primary d-block">Edit</a>
-                    {% endif %}
-                </div>
-                </div>
+    <h2 class="pt-0">Weed Directory</h2>
+    
+    {% for weeditem in guide_weed_directory %}
+    <div class='col-lg-4 col-md-6 col-sm-12 mb-3'>
+        <div class="card h-100">
+            <!-- Image and clickable link -->
+            <a href="{{ url_for('view_guide_details', agriculture_id=weeditem[0]) }}">
+            <img class="card-img-top" src="static/guide/{{ weeditem[8] }}" style="height: 200px; object-fit: cover;">
+            </a>
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">{{ weeditem[2] }}</h5>
+                <h6 class="card-subtitle mb-2 text-muted">Scientific Name: {{ weeditem[3] }}</h6>
+                <p class="card-subtitle mb-2 text-muted">Type: {{ weeditem[1] }}</p>
+                <a href="{{ url_for('view_guide_details', agriculture_id=weeditem[0]) }}" class="btn btn-primary d-block mb-2">View</a>
+                <!-- Display edit button if user is logged in and has role 'Staff' or 'Admin' -->
+                {% if 'loggedin' in session and session.get('role') in ['Admin', 'Staff'] %}
+                <!-- Pass to manage route with  agriculture_id  -->
+                <a href="{{ url_for('staff.guide_manage', agriculture_id=weeditem[0]|int) }}" class="btn btn-primary d-block">Edit</a>
+                {% endif %}
             </div>
         </div>
-        {% endfor %}
-
     </div>
+    {% endfor %}
 </div>
 {% endblock %}
-
-
-
-

@@ -1,63 +1,8 @@
-SELECT `secureaccount`.`id`,
-    `secureaccount`.`username`,
-    `secureaccount`.`password`,
-    `secureaccount`.`email`,
-    `secureaccount`.`role`
-FROM `biosecurity`.`secureaccount`;
 
-SELECT `agronomists`.`agronomist_id`,
-    `agronomists`.`account_id`,
-    `agronomists`.`first_name`,
-    `agronomists`.`last_name`,
-    `agronomists`.`address`,
-    `agronomists`.`email`,
-    `agronomists`.`phone_number`,
-    `agronomists`.`date_joined`,
-    `agronomists`.`status`
-FROM `biosecurity`.`agronomists`;
+UPDATE secureaccount SET role = "Admin" WHERE id = 1;
 
-SELECT `staff_admin`.`staff_number`,
-    `staff_admin`.`account_id`,
-    `staff_admin`.`first_name`,
-    `staff_admin`.`last_name`,
-    `staff_admin`.`email`,
-    `staff_admin`.`phone`,
-    `staff_admin`.`hire_date`,
-    `staff_admin`.`position`,
-    `staff_admin`.`department`,
-    `staff_admin`.`status`
-FROM `biosecurity`.`staff_admin`;
-
-SELECT `guide`.`agriculture_id`,
-    `guide`.`agriculture_item_type`,
-    `guide`.`common_name`,
-    `guide`.`scientific_name`,
-    `guide`.`key_characteristics`,
-    `guide`.`biology`,
-    `guide`.`impacts`,
-    `guide`.`control`,
-    `guide`.`image`
-FROM `biosecurity`.`guide`;
-
-
-UPDATE secureaccount
-SET role = 'admin'
-WHERE id = 1;
-
-SELECT `agronomists`.`agronomist_id`,
-    `agronomists`.`account_id`,
-    `agronomists`.`first_name`,
-    `agronomists`.`last_name`,
-    `agronomists`.`address`,
-    `agronomists`.`email`,
-    `agronomists`.`phone_number`,
-    `agronomists`.`date_joined`,
-    `agronomists`.`status`
-FROM `biosecurity`.`agronomists`;
-
-DELETE FROM guide WHERE agriculture_id = 4;
-
-INSERT INTO guide (agriculture_item_type, common_name, scientific_name, key_characteristics, biology, impacts, control, image)
+-- Pest Data
+INSERT INTO guide (agriculture_item_type, common_name, scientific_name, key_characteristics, biology, impacts, control, image, source)
 VALUES ('Pest', 'Brassica aphid, cabbage aphid, grey cabbage aphid', 'Brevicoryne brassicae', 
 'Found throughout New Zealand\\n
 Pest of all brassica types\\n
@@ -75,7 +20,7 @@ Consult your farm consultant, industry representative or the New Zealand Agricul
 The removal of weeds (e.g. wild turnip) that act as hosts for cabbage aphid can assist in limiting damage\\n
 Populations can be affected, sometimes dramatically, by an Entomophora fungus especially during autumn and periods of high humidity. This fungus kills the aphids and leaves their mummified bodies on the plant. On close inspection these appear as “brown furry” non-responsive aphids. A parasitic wasp (Diaeretus rapae) can also kill a large number of aphids but is not usually sufficient to suppress populations\\n
 Some brassica varieties offer increased tolerance to aphid attack. Consult your farm consultant or industry representative about these.', 
-'img1.jpg', , 'https://agpest.co.nz/?pesttypes=brassica-aphid-cabbage-aphid-grey-cabbage-aphid'),
+'img1.jpg', 'https://agpest.co.nz/?pesttypes=brassica-aphid-cabbage-aphid-grey-cabbage-aphid'),
 
 ('Pest', 'Clover root weevil larvae', 'Sitona lepidus', 'Major pest of clovers, particularly white clover\\n
 Found throughout the North Island and are rapidly spreading in the South Island\\n
@@ -142,7 +87,7 @@ When the larvae hatch from the egg they burrow into the leaf and feed on tissue 
 As they grow they emerge to feed on the lower leaf surface leaving the upper surface intact. This distinguishes their feeding from that of cabbage white butterfly caterpillars\\n
 They often cause damage to crops and scouting the crop will allow detection of caterpillars while they are small and allow treatment before damage reaches a high level. \\n', 'Two insect biological control agents, the wasps Diadegma semiclausum and Diadromus collaris, and a fungus, Entomophthora spaerosperma, usually exert a high level of control of caterpillars in the North Island but are considered less effective in the South Island\\n
 Damage by diamondback moth caterpillars often appears in combination with that of cabbage white butterfly caterpillars. Either on its own or in combination with the latter application of an insecticide can be worthwhile. Several insecticides are registered for use against diamondback moth caterpillars in forage brassica crops. These should be applied as early as possible to prevent damage becoming extensive. \\n
-', 'img4.jpg', , 'https://agpest.co.nz/?pesttypes=diamondback-moth'),
+', 'img4.jpg', 'https://agpest.co.nz/?pesttypes=diamondback-moth'),
 
 ('Pest', 'Field slug, grey field slug', 'Deroceras reticulatum', 'Common throughout New Zealand\\n 
 Can be a significant pest in pasture, agricultural crops, horticultural crops and home gardens\\n 
@@ -266,6 +211,254 @@ Damage occurs between February and May with the most damaging populations arisin
 Large populations of early instar larvae can be present but damage not evident. \\n', 'Generalist natural enemies help suppress tropical grass webworm most years \\n
 These include the parasitic wasps Meteorus pulchricornis and Lissopimpla excelsa and a Tachinid fly Pales sp. \\n
 A proportion of at-risk farms could be sown in less vulnerable grass species with black beetle-active endophytes, such as ryegrass and tall fescue\\n
-An early warning system is in place in Northland but farmers on at risk properties could check overwintering sites (well-drained, north-facing or sheltered pastures) for larvae in late spring. Over 50 larvae/m2 means trouble\\n', 'img10.jpg', 'https://agpest.co.nz/?pesttypes=tropical-grass-webworm'),
-       
+An early warning system is in place in Northland but farmers on at risk properties could check overwintering sites (well-drained, north-facing or sheltered pastures) for larvae in late spring. Over 50 larvae/m2 means trouble\\n', 'img10.jpg', 'https://agpest.co.nz/?pesttypes=tropical-grass-webworm');
+ 
+ --  Weed Data
+INSERT INTO guide (agriculture_item_type, common_name, scientific_name, key_characteristics, biology, impacts, control, image, source)
+VALUES ('Weed', 'Californian thistle', 'Cirsium arvense', 'Perennial with creeping roots and buds that give rise to aerial shoots\\n
+Slender flower stems up to 1 m tall with terminal flower head clusters\\n
+The purple or mauve (rarely white) flower heads occur in the summer\\n
+Male and female flower heads occur on separate plants\\n
+The male flower head is shorter and less urn-shaped than the female, and lacks the fluffy white pappi (in late summer early autumn) that act as parachutes for dispersing the seeds from the female flower head\\n
+Leaves are hairless, or have cobwebby hairs, green above and paler underneath, with shallow notches between triangular spiny lobes\\n
+Occurs as distinct patches of either male or female plants or as coalesced patches of both sexes. \\n
+', 'Origin \\n Native to Eurasia, Californian thistle began its invasion of agricultural land in New Zealand in the late 1800s. It now occurs on most farms throughout the country. \\n
+', 'Impact on stock\\n
+Californian thistle reduces pasture availability; sheep, and to a lesser extent cattle, avoid grazing infested areas in a paddock\\n
+Reduces the stock carrying capacity of grazing land\\n
+Seed heads can contaminate wool\\n', 'Defoliation \\n
+A Californian thistle infestation can be reduced substantially in pasture by a 2-year defoliation programme, with three defoliations (removing all shoots to ground level) per growing season, and virtually eradicated by a 4-year programme\\n
+A single defoliation per year is likely to have only a short-term cosmetic effect and unlikely to cause decline in the population according to recent research\\n
+For greatest success from mowing or grazing, Californian thistle should be defoliated as close to the ground as possible\\n
+Defoliation may be achieved by mowing, hard rotational grazing or with an herbicide\\n', 'img11.jpg', 'https://agpest.co.nz/?pesttypes=californian-thistle'),
+
+('Weed', 'Buddleia', 'Buddleja davidii', 'Fast growing, multi-stemmed, deciduous woody shrub up to 3 m tall\\n
+Mauve to purple flowers (occasionally white) in large, showy, spike-like panicles about 30 cm long\\n
+Flowers attractive to butterflies\\n
+Individual flowers about 5 mm across, mauve or purple, with orange colour inside the petal tube\\n
+Leaves lance-shaped, up to 20 cm long and 8 cm wide, green and hairless on top, whitish and hairy underneath. \\n', 'Native to China \\n
+Small, light seeds dispersed by wind and water \\n
+Grows quickly and aggressively, and can reach 4 m high after two years; infestations rapidly form dense thickets that out-compete other vegetation \\n', 'Impact \\n
+Most important weed in central North Island plantation forestry\\n
+Reduces growth of plantation species\\n
+Costs the forestry industry about $2.9 million a year in control and lost production. \\n
+Readily colonises disturbed sites such as slips and stream beds, outgrowing native colonising species\\n
+In riverbeds, buddleia can change water flow, divert streams, cause silt to build up, and can cause flooding problems\\n', 'Small plants can be pulled or dug out and then mulched \\n
+Plants that are cut will regrow \\n
+Shoot or root fragments left on the ground can root and regrow. \\n', 'img12.jpg', 'https://agpest.co.nz/?pesttypes=buddleia'),
+
+
+('Weed', 'Ragwort', 'Jacobaea vulgaris', 'Ragwort has characteristic bright yellow flowers, visible from a great distance in summer\\n
+Biennial or perennial with a fibrous root system\\n
+Forms a dense rosette of dark green, deeply dissected leaves, each with a large blunt terminal lobe, in its first year\\n
+Second year produces a flower stem up to 1.2 m high\\n
+A compact flat-topped inflorescence composed of about 12 composite flowers, each about 2cm across, appears between November and April\\n
+Leaves on the flower stem are also deeply dissected and have no stalks, instead clasping the main stem. They do not have a large terminal lobe\\n
+Plants have an unpleasant smell when crushed. \\n
+', 'Origin \\n
+Ragwort originated from Europe, Asia and Siberia and has become a serious weed in North America, Australia and New Zealand. It was first recorded in New Zealand in the South Island (Dunedin) in 1874 \\n
+Occurs throughout New Zealand in beef cattle and dairy pastures, but also in open forest, swampy areas, along roadsides, railways and along riverbeds. It can become prevalent in conservation areas and national parks. It is also found in the Chatham Islands. Ragwort is more common in higher rainfall areas (> 870 mm) \\n
+Often found on lighter soils and does not grow as well on heavier soils. It appears to adapt to a wide pH range. \\n
+Lifecycle \\n
+A ragwort plant can produce over 50,000 seeds, some of which can last for up to 20 years in the soil (see references listed under ‘further information’) \\n
+Most seeds are only spread short distances by the wind, and fall within 15 m of the parent plant, although a few may be carried kilometres. Ragwort plants found in the Southern Alps near Arthurs Pass were thought to have originated from seed blown by strong nor’westers from Westland \\n
+Benefits \\n
+While ragwort is a serious weed of pastures it has some benefits. Flowers provide food for small wasps, butterflies and other insects and seeds provide food for birds. Despite it being poisonous to humans, it has been used historically as a herbal medicine. \\n
+', 'Alkaloid compounds in ragwort are poisonous and damage the liver of horses and cattle. The compounds are less dangerous for sheep as they are generally broken down by bacteria in the rumen, although long-term exposure of sheep to ragwort can still cause symptoms that can be mistaken for those of facial eczema \\n
+Older sheep are better than younger sheep in controlling ragwort, because they are more tolerant of the toxin and tend to eat the crown and growing points of the rosette, while younger sheep generally feed entirely on the younger leaves \\n
+The plant is more palatable and has fewer poisonous alkaloids at the rosette stage than in full bloom. Sheep may even gain a preference for ragwort after they have acquired a taste for it \\n
+Ragwort may also be toxic to deer \\n
+', 'Grazing management \\n
+Ragwort can be grazed by sheep or goats. However, cattle rarely eat ragwort seedlings or rosettes \\n
+Damage to pasture cover or soil disturbance increases ragwort seed germination \\n
+Continuous grazing, as opposed to rotational grazing, is more likely to lead to ragwort infestations. Under continuous stocking livestock can graze selectively which can lead to overgrazing and ragwort establishment \\n
+Once the seedling has formed a rosette, it competes well with grasses and clovers. At this stage, only tall pastures such as a hay crop may reduce its growth. \\n
+Pasture species/cultivars \\n
+Maintaining a dense, vigorous pasture can help prevent ragwort germination and establishment \\n
+This can be helped by appropriate stocking rates, irrigation and fertiliser \\n
+Superphosphate and urea applications have both been shown to increase pasture growth and suppress ragwort. \\n
+Chemical control \\n
+Young plants in the rosette stage are easier to control than older plants \\n
+2,4-D is more effective on younger than older plants (including older rosettes, budding or flowering plants) \\n
+2,4-D and MCPA damage clover. Some products used to control ragwort also damage grasses \\n
+Check regarding withholding periods for the chemicals used. There may be a withholding period of up to several weeks before stock are allowed back onto the pasture \\n
+Chemicals that can be used include: 2,4-D, dicamba, triclopyr/picloram, metsulfuron, picloram, MCPA and glyphosate. \\n
+', 'img13.jpg', 'https://agpest.co.nz/?pesttypes=ragwort'),
+
+('Weed', 'Spurrey', 'Spergula arvensis', 'Annual weed, germinating in autumn or spring \\n
+Can be erect or sprawling, up to 30 cm tall, with leaves in whorls of about ten at each stem node \\n
+Leaves are sticky, green, needle-shaped, blunt-tipped, up to 25 mm long and 0.5 mm wide \\n
+Flowers are single, white, star-shaped with five petals, up to 8 mm across \\n
+Although individual plants are small, many seedlings can emerge together, reducing crop establishment and growth \\n
+Heavy flowering infestations can give the appearance of snow \\n
+Tends to be most common and grows best in acid soils. \\n
+Similar species \\n
+Sand spurrey (Spergularia rubra) is similar to spurrey but is usually more prostrate. It has shorter leaves and purplish-pink flowers. \\n
+', 'Origin \\n
+Native to Europe, spurrey is now common and sometimes abundant throughout New Zealand as a weed of crops, gardens, roadways, paths and bare ground \\n
+First recorded in New Zealand in 1855. \\n
+Life cycle \\n
+Spurrey germinates in spring or autumn and can grow very quickly, often in very dense and extensive populations \\n
+An annual weed found especially in newly sown pasture or in winter or early spring sown crops. The plants die after flowering and seeding \\n
+A large individual plant can produce up to 7500 seeds. Very high populations of seed can be found in the soil in cropping areas. Seeds can live buried in the soil for several years until cultivation returns them to the surface where they can then germinate \\n
+Seeds are able to germinate and emerge from at least 50 mm depth. \\n
+Benefits \\n
+Spurrey has in previous times been used as source of food for humans, and has also been used for making bread during times of shortage in Northern Europe \\n
+It is generally palatable to livestock and is favoured by cattle and sheep. \\n
+', 'Impacts on crops \\n
+Spurrey can germinate in dense masses and grows quickly, swamping and shading many young crops, inhibiting establishment and stunting growth. \\n
+Impacts on pasture\\n
+In newly-sown pasture spurrey can swamp the growth of newly-sown grasses and clovers\\n
+Small seedlings can look similar to grass seedlings but closer examination reveals the leaves in clusters round the stem. \\n
+', 'Cultural control \\n
+Spurrey grows better in more acid soils so adding lime to raise the pH will help more desirable species to outcompete spurrey \\n
+Spurrey seeds cannot geminate when deeply buried so regular cultivation will help to some extent. However, cultivation also brings more deeply buried seeds closer to the surface \\n
+Once the pasture is well established spurrey does not geminate because the soil surface is shaded by the crop. \\n
+Chemical control \\n
+Spurrey is not susceptible to herbicides like MCPA or MCPB that are commonly used in pasture establishment \\n
+Basagran (Bentazone) or a basagran/MCPB mixture (for example Pulsar) give effective control in young pastures or turf \\n
+Flumetsulam (for example Preside) is also effective in young pastures \\n
+These materials should be applied when the spurrey is young because it becomes more resistant as it grows older \\n
+In crops most commonly used herbicides will give adequate control. \\n
+', 'img14.jpg', 'https://agpest.co.nz/?pesttypes=spurrey'),
+
+('Weed', 'Calamint or Lesser calamint', 'Calamintha nepeta', 'A bushy, rhizomatous, perennial shrub up to about 50 cm tall \\n
+The tiny flowers are tubular, two or three-lipped, lilac to white in colour and occur in axillary spikes. They are very attractive to bees and butterflies \\n
+Ovate, grey-green leaves up to 2 cm long are covered in short, white hairs (especially stems, midribs and underside) \\n
+Leaves are very fragrant when crushed \\n
+Plants smell like a mixture of mint and oregano. \\n
+', 'Origin \\n
+Originated around the Mediterranean, southwest Europe, and parts of Asia \\n
+First recorded in New Zealand in the early 1900s. \\n
+Life cycle \\n
+A bushy perennial plant that grows in summer and into autumn but is dormant in winter \\n
+It can resprout from its old woody stems or send up new stems from its rhizomatous roots. \\n
+Benefits \\n
+Overseas, this aromatic plant is grown as a culinary herb \\n
+Some useful essential oils with medicinal properties could be extracted from this species \\n
+Calamint is a useful garden plant, providing excellent edgings for walks, patios or herb gardens, effective when sprawled over low retaining walls or in containers and attractive in rock gardens or at the front of borders. \\n
+', 'Occurrence \\n
+Grows especially well in disturbed areas, old pastures, hill slopes with low rainfall and copes well with drought conditions \\n
+Calamint appears to be spreading on sheep and beef farms in Hawkes Bay and could perhaps become prevalent on dry, hill country farms over a much larger area of New Zealand. \\n
+Impact on pasture \\n
+Avoidance by grazing stock reduces pasture utilisation \\n
+Plants out-compete and replace desirable grasses and clovers \\n
+High populations in pastures can reduce overall productivity \\n
+Difficult to control either culturally or with herbicides. \\n
+Impact on stock \\n
+Unpalatable to livestock \\n
+Main impact on livestock is due to its reduction of area of useful pasture grasses and legumes. \\n
+', 'Difficult to control once esatblished. \\n
+Prevention and early eradication \\n
+Be careful not to import hay from farms where the weed is prevalent and ensure contractors don’t bring it onto your farm from contaminated properties\\n
+Removing the first few plants that appear on the farm can pay big dividends by saving on future costs. Pulling plants out and putting them in plastic bags before burning or burying them very deeply is probably the best treatment for those first few. Take care not to spread the seed around. \\n
+Grazing management\\n
+Mob-stocking when seedlings are present may hinder successful establishment\\n
+Once established grazing will have little effect as plants are unpalatable to most classes of livestock\\n
+Goats may possibly browse established plants. \\n
+Mowing\\n
+Mowing with a torary shalsher will allow livestock better access to useful pasture species. \\n
+Pasture species/cultivars\\n
+Novel endophytes in ryegrass can help pastures resist weed invasion and spread. Endophytes can allow pasture species to be more drought tolerant and resistant to insect attack. This enables sown pasture species to grow more vigorously, making it more difficult for weeds to establish. \\n
+', 'img15.jpg', 'https://agpest.co.nz/?pesttypes=calamint-or-lesser-calamint'),
+
+('Weed', 'Foxglove', 'Digitalis purpurea', 'Erect, rosette-based biennial or short-lived perennial \\n
+In its second year, each plant produces a single flower stalk, up to 2 m tall \\n
+Attractive pinkish purple or white flowers are arranged on a long, one-sided, tapering spike. Each flower is a nodding, tubular ‘bell’ up to 5 cm long, with dark purplish spots inside \\n
+Rosette leaves are green, downy, finely wrinkled on the upper surface, grey and woolly underneath. Leaves are oval or lance-shaped, up to 25 cm long by 12 cm across, with bluntly-toothed margins. Rosette leaves have stalks but leaves on the flowering stem are stalkless or almost so. \\n
+', 'Origin and habitat \\n
+Native to western Europe, south to Spain and east as far as Czechoslovakia, now widely distributed throughout New Zealand but less common in drier areas \\n
+Common in poorer pastures, second-growth bush, disturbed ground, waste places and lime-free soils \\n
+Considered a very serious problem in parts of New Zealand in the late 1800s  and was included as a noxious weed in the Second Schedule of the Noxious Weeds Act of 1900 by special Gazette Notice of 21st December 1905 \\n
+Always common on pastures newly cleared from bush but rarely persists as pastures thicken and are improved. \\n
+', 'All parts of the plant are very poisonous to humans and livestock but are not usually touched by grazing animals; the seeds are especially toxic to humans \\n
+Listed among the National Poisons Centre’s top ten poisonous plants; consistently involved in unintentional childhood poisonings. \\n
+', 'Grazing management \\n
+Patience is probably the best weapon against a foxglove infestation \\n
+Often foxgloves are most prevalent in new pasture freshly cleared from bush \\n
+As pasture strengthens and thickens, new foxglove seedlings find it harder to establish successfully \\n
+Sowing of pasture species appropriate to the local environment, using suitable fertilisers and careful use of grazing management to strengthen the new pastures will all help to hasten the decline of foxgloves. \\n
+', 'img16.jpg', 'https://agpest.co.nz/?pesttypes=foxglove'),
+
+('Weed', 'Wild carrot and parsley dropwort', 'Daucus carota and Oenanthe pimpinelloides', 'Both species are sometimes known locally as ‘carrot weed’. \\n
+The two species have similar feathery, fern-like leaves and small white flowers arranged in umbels (the stalks of individual flowers are arranged rather like the spokes of an umbrella arising from the same point on the end of the flowering stem) \\n
+The leaves of Daucus carota are finer than those of Oenanthe pimpinelloides and are divided three times rather than just twice into ovate or linear segments. The final segments of Daucus carota are linear or lobed or have serrate edges \\n
+', 'Origin \\n
+Daucus carota is native to Europe, Asia and North Africa: Oenanthe pimpinelloides originated in Europe and Asia Minor \\n
+The cultivated carrot (sometimes classified as Daucus carota subsp. sativus) was developed from the wild carrot, probably in ancient Persia, over 2000 years ago \\n
+The first domesticated carrots in New Zealand were planted by Captain Cook in Queen Charlotte Sound in 1773 \\n
+', 'Impacts on pasture \\n
+Both species replace more useful pasture species \\n
+When flowering wild carrot is less palatable to cattle but is still readily eaten by sheep \\n
+Parsley dropwort is not palatable to livestock and becomes even less so when its flowering stems become woody \\n
+', 'Little research has been carried out on control of parsley dropwort \\n
+However, 2,4-D ester at rates of 3 litres per ha in June or August (before restrictions on its use begin in September in Northland) seems to give reasonable control and MCPA seems almost equally effective \\n
+In waste areas glyphosate or metsulfuron-methyl are effective \\n
+Wild carrot is controlled by 2,4-D or MCPA in the seedling stage but can be harder to control when it gets older. \\n
+', 'img17.jpg', 'https://agpest.co.nz/?pesttypes=wild-carrot-and-parsley-dropwort'),
+
+
+('Weed', 'Broom corn millet', 'Panicum miliaceum', 'leaves are grass-like but broad, up to 2 cm wide, and resemble maize or sorghum but for the long hairs on the leaf sheath \\n
+Leaf blades hairy on upper and lower surfaces and along edges \\n
+Leaf sheaths are very hairy and the margins overlap \\n
+Ligules consist of a line of dense hairs \\n
+', 'Origin and habitat \\n
+Originated in the tropics and temperate regions and has been grown as a domestic crop for at least 2000 years \\n
+Broom corn millet is a widely grown crop for human consumption and birdseed in the northern hemisphere \\n
+', 'Broom corn millet reduces crop yields by competition and interferes with harvest by clogging machinery. In one study, it was shown to reduce crop yield by 13 –22%, when present at a density of 10 plants/m2 \\n
+Competes with maize and sweet corn for water and nutrients early in its life cycle. Later, when it has become tall enough, it competes for sunlight as it can reach over 2 m high in crops. \\n
+', 'Life-cycle \\n
+Germination starts at the beginning of the warm season and continues throughout the growing season \\n
+Seeds have no dormancy and can germinate rapidly once conditions are suitable \\n
+Because of its large seed size, seeds can emerge from deep within the soil. In one study seeds emerged from 120 mm in a range of soil types \\n
+', 'img18.jpg', 'https://agpest.co.nz/?pesttypes=broom-corn-millet'),
+
+('Weed', 'Inkweed', 'Phytolacca octandra', 'Tall, many-branched, upright bush to 2 m high \\n
+Bluntly pointed, elliptical leaves (15 x 5 cm) \\n
+Small, whitish flowers clustered around an upright stem up to 7 cm long \\n
+Fruits are distinctive small black berries when ripe (8 mm diameter), tightly clustered around the stem. \\n
+', 'Life cycle \\n
+Inkweed is a soft wooded, perennial shrub living for about 10 years before it slowly dies. Flowering is from November to August with many whitish or pale green flowers arranged around an upright stem. Fruit are 8 mm berries tightly clustered around the stem and ripening from green to red to black. Each fruit contains 8 black, roundish seeds (2-2.5 mm diameter) \\n
+Seeds are primarily dispersed by birds which explains the appearance of plants along fence lines and other roosts. \\n
+', 'Impacts on pasture \\n
+Inkweed is only a nuisance in poor, runout (i.e. weedy and poorly performing) pastures or in scrubby, broken hill country (i.e. with lots of bare areas) \\n
+When present in pasture, inkweed may restrict grazing and result in reduced pasture utilisation. \\n
+Impacts on forage crops \\n
+Inkweed may grow in fodder crops grown on rough country, but usually in very low populations that will not impact crop production. \\n
+', 'Chemical control \\n
+Inkweed seedlings readily controlled by the phenoxy herbicides MCPA and 2,4-D \\n
+Larger plants controlled with the addition of picloram, preferably applied as a spot treatment to avoid pasture damage \\n
+May also be controlled with spot applications of metsulfuron \\n
+Inkweed is highly susceptible to glyphosate. Wiping several leaves with a weed wiper or spraying part of the plant lightly with concentrated glyphosate is usually sufficient to kill the plant with little or no pasture damage. \\n
+', 'img19.jpg', 'https://agpest.co.nz/?pesttypes=inkweed'),
+
+('Weed', 'Storksbills', 'Erodium cicutarium & Erodium moschatum', 'These two species, Erodium cicutarium and Erodium moschatum, are similar in appearance and can easily be confused. \\n
+Storksbill (Erodium cicutarium) is usually the smaller of the two species and is also more widespread. It is a weed of arable land, poor pasture, dry tussock and grassland, and is found in drier coastal and lowland areas of both the North and South Islands and the Chathams. \\n
+Often tinged red due to nutrient or moisture stress \\n
+Leaves are up to 15 cm long and consist of up to eight pairs of oval leaflets with blunt teeth to highly dissected edges \\n
+Flowers are pinkish-purple, with three dark purple veins and about 12-14 mm diameter with five distinct petals \\n
+Flowers are clustered in five-twelve-flowered umbels and appear from September to May. \\n
+Musky storksbill (Erodium moschatum) grows in wetter, more fertile locations especially dairy pastures. \\n
+
+Leaves may be twice as long (up to 30 cm) and up to eight leaflet pairs which are generally less dissected \\n
+The crushed leaves have a faint, musky odour \\n
+Similar species \\n
+Wild carrot (Daucus carota) could be confused with storksbill but the leaves of wild carrot are more feathery and the flowers white \\n
+Parsley dropwort (Oenanthe pimpinelloides) has shiny leaves and only grows in the north of the North Island. It also has white flowers. \\n
+', 'Life cycle \\n
+Both species are autumn germinating plants, flowering between September and May \\n
+They behave as annuals, flowering and setting seed over an extended period during summer and autumn and within a year of germinating \\n
+Musky storksbill, in particular, can have long, branched flower stems leading to dense exclusive patches of the weed. \\n
+', 'Impact on pasture \\n
+Storksbill usually only invades run-out and poor, dry pastures and is seldom a problem \\n
+Musky storksbill, being a more robust plant that grows well in higher rainfall areas, is more competitive to pasture. It can form dense mats which stock avoid and can clog up hay-making machinery. It can be a serious weed in establishing pastures and forage crops. \\n
+Impact on stock \\n
+After being used to propel the seed away from the parent plant, the long tail-like appendage on the seed winds up like a corkscrew and periodic wetting (dew) and drying (sunshine) can unwind and wind this spring forcing the seed into the ground. Unfortunately the seed has a very sharp point and this same motion can force the seed through the skin or into the eyes and mouths of animals. Woolly sheep are particularly prone to this. \\n
+', 'Grazing management \\n
+Being rosette plants, storksbills are not good candidates for managing through grazing. However, maintaining a good strong, uniform pasture will reduce their establishment. \\n
+Chemical control \\n
+Storksbills are tolerant to many herbicides and the ability to control large plants in pasture, without also causing severe damage to clovers, is very difficult \\n
+Storksbills are more susceptible as small seedlings where they can be controlled with bentazone and proprietary mixes of bentazone + flumetsulam and bentazone + MCPB. \\n
+', 'img20.jpg', 'https://agpest.co.nz/?pesttypes=storksbills');
+
 
