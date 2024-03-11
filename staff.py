@@ -42,7 +42,7 @@ def all_guide():
         # Redirect to login page
         return redirect(url_for('login'))
     
-# Manage and edit a guide with a given ID
+# Create a guide
 @staff_page.route("/guides/manage/create", methods=['GET','POST'])
 def guide_create():
 
