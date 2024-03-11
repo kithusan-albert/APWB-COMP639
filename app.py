@@ -12,13 +12,15 @@ import re, string
 
 app = Flask(__name__)
 
-
-hashing = Hashing(app)  #create an instance of hashing
+#create an instance of hashing
+hashing = Hashing(app)  
 app.secret_key = '1C367DEFA5BC5DB2388BE99CD686F'
 
+# Blueprints for admin and staff routes
 app.register_blueprint(admin_page, url_prefix="/admin")
 app.register_blueprint(staff_page, url_prefix="/staff")
 
+# Mysql declaration
 def getCursor():
     global dbconn
     global connection
@@ -76,17 +78,19 @@ def register():
         username = request.form['username']
         password = request.form['password']
         email = request.form['email']
+
         # Check if account exists using MySQL
         cursor = getCursor()
         cursor.execute('SELECT * FROM secureaccount WHERE username = %s', (username,))
         account = cursor.fetchone()
+
         # If account exists show error and validation checks
         if account:
             msg = 'Account already exists!'
         else:
-            # Check if email exists
             cursor.execute('SELECT * FROM secureaccount WHERE email = %s', (email,))
             email_account = cursor.fetchone()
+            # Data alidation checks
             if email_account:
                 msg = 'Email address already exists!'
             elif not re.match(r'[^@]+@[^@]+\.[^@]+', email):
@@ -116,7 +120,7 @@ def register():
                 # Retrieve the id of the inserted row
                 new_account_id = cursor.lastrowid
 
-                #insert black entries for related tables for the new_account_id
+                #insert blank entries for related tables for the new_account_id
                 # Agronomists personal details table
                 cursor.execute('INSERT INTO agronomists (account_id, first_name, last_name, address, email, phone_number, date_joined, status) VALUES (%s, %s, %s, %s, %s, %s, DEFAULT, DEFAULT)', 
                (new_account_id, 'Firstname not provided', 'Lastname not provided', 'Address not provided', email, 'Number not provided'))
@@ -138,21 +142,21 @@ def register():
 def home():
     cursor = getCursor()
 
-    # Check if user is logged in
-    if 'loggedin' in session:
-        # User is logged in, show them the home page
-        if session.get('role') == 'User':
+    # Check if user is logged in and is has role
+    if 'loggedin' in session and session.get('role') in ['User', 'Admin', 'Staff']:
+        # User is logged in, show them the home page with a pest directory 
             # Get pest directory details
-            cursor.execute('SELECT agriculture_id, agriculture_item_type, common_name, scientific_name, key_characteristics, biology, impacts, control, image FROM guide')
+            cursor.execute("SELECT agriculture_id, agriculture_item_type, common_name, scientific_name, key_characteristics, biology, impacts, control, image FROM guide WHERE agriculture_item_type = 'Pest'")
             guide_pest_directory = cursor.fetchall()
-            print( guide_pest_directory)
-            return render_template('home.html', username=session['username'], guide_pest_directory=guide_pest_directory)
+
+            # Get weed directory details
+            cursor.execute("SELECT agriculture_id, agriculture_item_type, common_name, scientific_name, key_characteristics, biology, impacts, control, image FROM guide WHERE agriculture_item_type = 'Weed'")
+            guide_weed_directory = cursor.fetchall()
+            
+            return render_template('home.html', username=session['username'], guide_pest_directory=guide_pest_directory, guide_weed_directory=guide_weed_directory)
      
-    return redirect(url_for('login'))   
-
     # User is not logged in, redirect to login page
-  
-
+    return redirect(url_for('login'))   
 
 # Profile page, only accessible for loggedin users
 @app.route('/profile')
@@ -166,18 +170,19 @@ def profile():
         # Set account in session
         session['account'] = account
 
+        # Fetch agronomist information if for user id
+        agronomistinfo = None
+        cursor.execute('SELECT agronomist_id, account_id, first_name, last_name, address, email, phone_number, date_joined, status FROM agronomists WHERE account_id = %s', (session['id'],))
+        agronomistinfo = cursor.fetchone()
+
         # Redirect to appropriate page based on user role
         if session.get('role') == 'User':
-            # Get user (agronomist) personal details 
-            cursor.execute('SELECT agronomist_id, account_id, first_name, last_name, address, email, phone_number, date_joined, status FROM agronomists WHERE account_id = %s', (session['id'],))
-            agronomistinfo = cursor.fetchone()
-            # print(agronomistinfo)
-            return render_template('profile.html', account=account, agronomistinfo=agronomistinfo )
-        
+            return render_template('profile.html', account=account, agronomistinfo=agronomistinfo)
         elif session.get('role') == 'Admin':
-            return redirect(url_for('admin.admin_manage'))
-        # elif session.get('role') == 'Staff':
-        #     return redirect(url_for('admin.staff_manage'))
+            return render_template('admin_manage.html', account=account, agronomistinfo=agronomistinfo)
+        elif session.get('role') == 'Staff':
+            return render_template('staff_manage.html', account=account, agronomistinfo=agronomistinfo)
+        
         
     # User is not logged in, redirect to login page
     return redirect(url_for('login'))
@@ -193,6 +198,18 @@ def logout():
    session.pop('role', None)
    # Redirect to login page
    return redirect(url_for('login'))
+
+# Guide details page
+@app.route('/guidedetails/<int:agriculture_id>')
+def view_guide_details(agriculture_id):
+    # Get further details of the guide item with ID
+    cursor = getCursor()
+    cursor.execute('SELECT agriculture_item_type, common_name, scientific_name, key_characteristics, biology, impacts, control, image, source FROM guide WHERE agriculture_id = %s', (agriculture_id,))
+    guide_details = cursor.fetchone()
+    
+    return render_template('guide.html', agriculture_id=agriculture_id, guide_details=guide_details)
+
+
 
 if __name__ == '__main__':
     app.run(debug=True)

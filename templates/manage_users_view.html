@@ -1,0 +1,61 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="container mt-5">
+   <h2>User Management <a href="{{ url_for('staff.create_users_staff') }}"  class="btn btn-primary active float-end" role="button" aria-pressed="true"">Add User +</a> </h2></h2>
+   <!-- Back button -->
+   <a href="{{ url_for('profile') }}" class="btn btn-secondary mt-2">Back</a>
+
+    <!-- User table -->
+   <table class="table table-striped">
+      <thead>
+         <tr>
+            <th>User ID</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Access Role</th>
+            <th>Action</th>
+            <th>Delete</th>
+         </tr>
+      </thead>
+      <tbody>
+
+         {% for user in user_accounts %}
+         <tr>
+            <td>{{ user[0] }}</td>
+            <td>{{ user[1] }}</td>
+            <td>{{ user[3] }}</td>
+            <td class="{% if user[4] == 'Staff' %}table-success{% elif user[4] == 'Admin' %}table-primary{% endif %}">{{ user[4] }}</td>
+            <td>
+               <a href="{{ url_for('staff.manage_users_staff', user_id=user[0]) }}" class="btn btn-primary d-block">Edit</a>
+            </td>
+            <td>
+                <button type="button" class="btn btn-danger d-block" data-bs-toggle="modal" data-bs-target="#deleteModal{{ user[0] }}">
+                Delete
+                </button>
+             </td>            
+         </tr>
+
+         <!-- Modal -->
+         <div class="modal fade" id="deleteModal{{ user[0] }}" tabindex="-1" aria-labelledby="deleteModalLabel{{ user[0] }}" aria-hidden="true">
+            <div class="modal-dialog">
+               <div class="modal-content">
+                  <div class="modal-header">
+                     <h5 class="modal-title" id="deleteModalLabel{{ user[0] }}">Delete User?</h5>
+                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                  </div>
+                  <div class="modal-body"> Are you sure you want to delete this user? - ( {{ user[1] }} )
+                  </div>
+                  <div class="modal-footer">
+                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                     <form id="deleteForm{{ user[0] }}" action="{{ url_for('staff.delete_users_staff', user_id=user[0]) }}" method="POST">
+                        <button type="submit" class="btn btn-danger">Delete</button>
+                    </form>
+                  </div>
+               </div>
+            </div>
+         </div>
+         {% endfor %}
+      </tbody>
+   </table>
+</div>
+{% endblock %}

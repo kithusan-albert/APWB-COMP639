@@ -15,10 +15,13 @@
             <td>Role:</td>
             <td>{{ account[4] }}</td>
         </tr>
-        <div class="text-end">      
-            <a href="{{ url_for('admin.account_manage') }}"> <button class="btn btn-primary">Update Profile</button></a>
-        </div>
+        
     </table>
+    <div class="text-end mt-3">
+        <a href="{{ url_for('admin.account_manage') }}">
+            <button class="btn btn-primary">Update Profile</button>
+        </a>
+    </div>
     
 </div>
 

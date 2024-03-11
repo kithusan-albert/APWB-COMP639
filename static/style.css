@@ -44,9 +44,6 @@ body.loggedin {
   margin: 0 0 10px 0;
 }
 
-.msg {
-    color: #ff3300;
-}
 
 .welcome-text {
     position: relative;
@@ -77,4 +74,9 @@ body.loggedin {
     background-color: #f3f4f7;
 }
 
-
+#homebutton {
+    width: 80%;
+    display: block;
+    margin: 0 auto; 
+    
+}

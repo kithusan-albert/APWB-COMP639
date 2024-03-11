@@ -54,7 +54,7 @@ CREATE TABLE guide (
     source VARCHAR(255)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
-
+-- Pest Data
 INSERT INTO guide (agriculture_item_type, common_name, scientific_name, key_characteristics, biology, impacts, control, image, source)
 VALUES ('Pest', 'Brassica aphid, cabbage aphid, grey cabbage aphid', 'Brevicoryne brassicae', 
 'Found throughout New Zealand\\n
@@ -265,5 +265,49 @@ Large populations of early instar larvae can be present but damage not evident. 
 These include the parasitic wasps Meteorus pulchricornis and Lissopimpla excelsa and a Tachinid fly Pales sp. \\n
 A proportion of at-risk farms could be sown in less vulnerable grass species with black beetle-active endophytes, such as ryegrass and tall fescue\\n
 An early warning system is in place in Northland but farmers on at risk properties could check overwintering sites (well-drained, north-facing or sheltered pastures) for larvae in late spring. Over 50 larvae/m2 means trouble\\n', 'img10.jpg', 'https://agpest.co.nz/?pesttypes=tropical-grass-webworm');
-       
+ 
+ --  Weed Data
+INSERT INTO guide (agriculture_item_type, common_name, scientific_name, key_characteristics, biology, impacts, control, image, source)
+VALUES ('Weed', 'Californian thistle', 'Cirsium arvense', 'Perennial with creeping roots and buds that give rise to aerial shoots\\n
+Slender flower stems up to 1 m tall with terminal flower head clusters\\n
+The purple or mauve (rarely white) flower heads occur in the summer\\n
+Male and female flower heads occur on separate plants\\n
+The male flower head is shorter and less urn-shaped than the female, and lacks the fluffy white pappi (in late summer early autumn) that act as parachutes for dispersing the seeds from the female flower head\\n
+Leaves are hairless, or have cobwebby hairs, green above and paler underneath, with shallow notches between triangular spiny lobes\\n
+Occurs as distinct patches of either male or female plants or as coalesced patches of both sexes. \\n
+', 'Origin \\n Native to Eurasia, Californian thistle began its invasion of agricultural land in New Zealand in the late 1800s. It now occurs on most farms throughout the country. \\n
+', 'Impact on stock\\n
+Californian thistle reduces pasture availability; sheep, and to a lesser extent cattle, avoid grazing infested areas in a paddock\\n
+Reduces the stock carrying capacity of grazing land\\n
+Seed heads can contaminate wool\\n', 'Defoliation \\n
+A Californian thistle infestation can be reduced substantially in pasture by a 2-year defoliation programme, with three defoliations (removing all shoots to ground level) per growing season, and virtually eradicated by a 4-year programme\\n
+A single defoliation per year is likely to have only a short-term cosmetic effect and unlikely to cause decline in the population according to recent research\\n
+For greatest success from mowing or grazing, Californian thistle should be defoliated as close to the ground as possible\\n
+Defoliation may be achieved by mowing, hard rotational grazing or with an herbicide\\n', 'img11.jpg', 'https://agpest.co.nz/?pesttypes=californian-thistle'),
+
+('Weed', 'Buddleia', 'Buddleja davidii', 'Fast growing, multi-stemmed, deciduous woody shrub up to 3 m tall\\n
+Mauve to purple flowers (occasionally white) in large, showy, spike-like panicles about 30 cm long\\n
+Flowers attractive to butterflies\\n
+Individual flowers about 5 mm across, mauve or purple, with orange colour inside the petal tube\\n
+Leaves lance-shaped, up to 20 cm long and 8 cm wide, green and hairless on top, whitish and hairy underneath. \\n', 'Native to China \\n
+Small, light seeds dispersed by wind and water \\n
+Grows quickly and aggressively, and can reach 4 m high after two years; infestations rapidly form dense thickets that out-compete other vegetation \\n', 'Impact \\n
+Most important weed in central North Island plantation forestry\\n
+Reduces growth of plantation species\\n
+Costs the forestry industry about $2.9 million a year in control and lost production. \\n
+Readily colonises disturbed sites such as slips and stream beds, outgrowing native colonising species\\n
+In riverbeds, buddleia can change water flow, divert streams, cause silt to build up, and can cause flooding problems\\n', 'Small plants can be pulled or dug out and then mulched \\n
+Plants that are cut will regrow \\n
+Shoot or root fragments left on the ground can root and regrow. \\n', 'img12.jpg', 'https://agpest.co.nz/?pesttypes=buddleia'),
+
+
+('Weed', 'Name', 'Scientific Name', 'Key Characteristics of the Pest', 'Biology Description', 'Impacts of the Pest', 'Control Measures', 'pest_image.jpg', 'source'),
+('Weed', 'Name', 'Scientific Name', 'Key Characteristics of the Pest', 'Biology Description', 'Impacts of the Pest', 'Control Measures', 'pest_image.jpg', 'source'),
+('Weed', 'Name', 'Scientific Name', 'Key Characteristics of the Pest', 'Biology Description', 'Impacts of the Pest', 'Control Measures', 'pest_image.jpg', 'source'),
+('Weed', 'Name', 'Scientific Name', 'Key Characteristics of the Pest', 'Biology Description', 'Impacts of the Pest', 'Control Measures', 'pest_image.jpg', 'source'),
+('Weed', 'Name', 'Scientific Name', 'Key Characteristics of the Pest', 'Biology Description', 'Impacts of the Pest', 'Control Measures', 'pest_image.jpg', 'source'),
+('Weed', 'Name', 'Scientific Name', 'Key Characteristics of the Pest', 'Biology Description', 'Impacts of the Pest', 'Control Measures', 'pest_image.jpg', 'source'),
+('Weed', 'Name', 'Scientific Name', 'Key Characteristics of the Pest', 'Biology Description', 'Impacts of the Pest', 'Control Measures', 'pest_image.jpg', 'source'),
+('Weed', 'Name', 'Scientific Name', 'Key Characteristics of the Pest', 'Biology Description', 'Impacts of the Pest', 'Control Measures', 'pest_image.jpg', 'source'),
+       ('Weed', 'Name', 'Scientific Name', 'Key Characteristics of the Weed', 'Biology Description', 'Impacts of the Weed', 'Control Measures', 'weed_image.jpg', 'source');
 

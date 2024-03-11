@@ -1,0 +1,70 @@
+{% extends 'layout.html' %}
+{% block content %}
+
+<!-- Guide edit panle -->
+<div class="container mt-3">
+    <div class="mb-3">
+        <h2>Editing {{ guide_details[2] }}</h2>
+    </div>
+    
+     <!-- Back button -->
+    <a href="{{ url_for('home') }}" class="btn btn-secondary mb-3">Back</a>
+
+    <!-- Form for given guide with exisiting data -->
+    <form method="POST" action="{{ url_for('staff.guide_manage', agriculture_id=agriculture_id) }}" enctype="multipart/form-data" autocomplete="off">
+        <img class="card-img-top mb-3" src="{{ url_for('static', filename='guide/' + guide_details[8]) }}" style="object-fit: cover; width: 100%; height: 300px; border-radius: 5px; ">
+        <h6 class="text-muted">Please make edits below. Use "\\n" to insert a new line in paragraphs.</h6>
+        
+        <!-- Alert message on success -->
+        {% if msg %}
+            <div class="alert alert-warning form-group mt-2 rounded-4" role="alert">
+                {{ msg }}
+            </div>
+        {% endif %}
+
+        <div class="mb-3">
+            <label for="common_name" class="form-label"><strong>Common Name:</strong></label>
+            <input type="text" class="form-control" id="common_name" name="common_name" value="{{ guide_details[2] }}">
+        </div>
+        <div class="mb-3">
+            <label for="scientific_name" class="form-label"><strong>Scientific Name:</strong></label>
+            <input type="text" class="form-control" id="scientific_name" name="scientific_name" value="{{ guide_details[3] }}">
+        </div>
+        <div class="mb-3">
+            <label for="type" class="form-label"><strong>Type:</strong></label>
+            <select class="form-control" id="agriculture_item_type" name="agriculture_item_type">
+                <option value="Pest" {% if guide_details[1] == "Pest" %} selected {% endif %}>Pest</option>
+                <option value="Weed" {% if guide_details[1] == "Weed" %} selected {% endif %}>Weed</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="key_characteristics" class="form-label"><strong>Key Characteristics:</strong></label>
+            <textarea class="form-control" id="key_characteristics" name="key_characteristics" rows="3">{{ guide_details[4] }}</textarea>
+        </div>
+        <div class="mb-3">
+            <label for="biology_description" class="form-label"><strong>Biology Description:</strong></label>
+            <textarea class="form-control" id="biology_description" name="biology_description" rows="5">{{ guide_details[5] }}</textarea>
+        </div>
+        <div class="mb-3">
+            <label for="impacts" class="form-label"><strong>Impacts of the Pest:</strong></label>
+            <textarea class="form-control" id="impacts" name="impacts" rows="5">{{ guide_details[6] }}</textarea>
+        </div>
+        <div class="mb-3">
+            <label for="control_measures" class="form-label"><strong>Control Measures:</strong></label>
+            <textarea class="form-control" id="control_measures" name="control_measures" rows="5">{{ guide_details[7] }}</textarea>
+        </div>
+        <div class="mb-3">
+            <label for="source" class="form-label"><strong>Source:</strong></label>
+            <textarea class="form-control" id="source" name="source" rows="2">{{ guide_details[9]}}</textarea>
+        </div>
+        <!-- Upload image file with only jpg file type -->
+        <div class="mb-3">
+            <label for="image" class="form-label"><strong>Upload Image:</strong></label>
+            <input type="file" class="form-control" id="image" name="image" accept="image/jpeg">
+        </div>
+
+        <!-- Update Button -->
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+    </form>
+</div>
+{% endblock %}

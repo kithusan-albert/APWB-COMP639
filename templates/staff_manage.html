@@ -1,0 +1,33 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<h2>Administration</h2>
+<div class="row">
+    <!-- Guide Management -->
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                Guide Management
+            </div>
+            <div class="card-body text-center ">
+                <p class="card-text">Click below to manage guides.</p>
+                <a href="{{ url_for('staff.all_guide') }}" class="btn btn-primary">Manage Guides</a>
+            </div>
+        </div>
+    </div>
+      <!-- User Management -->
+      <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                User Management
+            </div>
+            <div class="card-body  text-center">
+                <p class="card-text">Click the button below to manage users.</p>
+                <a href="{{ url_for('staff.all_users') }}" class="btn btn-primary">Manage Users</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% include 'profile_details.html' %}
+{% include 'agronomist_profile.html' %}
+{% endblock %}

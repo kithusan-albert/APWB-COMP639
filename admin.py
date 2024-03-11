@@ -1,4 +1,5 @@
 from flask import Flask, render_template, request, redirect, session, url_for, Blueprint
+from flask import redirect, url_for, render_template
 from flask_hashing import Hashing
 from datetime import datetime
 from mysql.connector import FieldType
@@ -6,11 +7,14 @@ import mysql.connector
 import connect
 import re, string
 
+# Route declaration for staff page 
 admin_page = Blueprint("admin", __name__, static_folder="static", 
                        template_folder="templates")
 
+#instance of hashing
 hashing = Hashing() 
 
+# Mysql declaration
 def getCursor():
     global dbconn
     global connection
@@ -20,23 +24,8 @@ def getCursor():
     dbconn = connection.cursor()
     return dbconn
 
-@admin_page.route("/")
-def admin_home():
-    # Check if user is logged in and has admin role
-    if 'loggedin' in session and session.get('role') == 'Admin':
-        return "<h1>This is the admin home page</h1>"
-    else:
-        # Redirect to login page
-        return redirect(url_for('login'))
 
-@admin_page.route("/report")
-def admin_report():
-    if 'loggedin' in session and session.get('role') == 'Admin':
-        return "<h1>This is the admin home page</h1>"
-    else:
-        # Redirect to login page
-        return redirect(url_for('login'))
-
+# Show different "Settings" page for users, admin and staff
 @admin_page.route("/manage")
 def admin_manage():
     if 'loggedin' in session and session.get('role') == 'Admin':
@@ -45,8 +34,9 @@ def admin_manage():
     else:
         # Redirect to login page
         return redirect(url_for('login'))
-from flask import redirect, url_for, render_template
 
+# Manage own account details, password and email and username
+# Only for exisiting users.
 @admin_page.route("/manage/accountmanage", methods=['GET', 'POST'])
 def account_manage(): # Update logged in profile
     if 'loggedin' in session:
@@ -106,6 +96,7 @@ def account_manage(): # Update logged in profile
 
     return render_template('account_manage.html', account=account, msg=msg)
 
+# Update personal information for logged in user
 @admin_page.route("/manage/personalinfomanage", methods=['GET', 'POST'])
 def personal_info_manage(): # Update personal info in profile
     if 'loggedin' in session:

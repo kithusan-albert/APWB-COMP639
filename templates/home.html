@@ -3,7 +3,32 @@
 {% block title %}Home{% endblock %}
 
 {% block content %}
-<h2>Welcome back, {{ username }}!</h2>
-{% include 'guide_pest_directory.html' %}
+<!-- Welcome hero -->
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <h2 class="text-left">Welcome, {{ username }}!</h2>
+        </div>
+    </div>
 
+    <div class="row pt-4">
+        <div class="col-md-8 offset-md-2">
+            <div class="row">
+                <div class="col-md-12">
+                    <p class="lead text-center">Take control with Agricultural Pest and Weed Biosecurity tool designed for New Zealand agriculture. Identify pests & weed, understand their impact, and find solutions.</p>
+                    <p class="text-center">Find recently added guides in the sections below.</p>
+                </div>
+            </div>
+        </div>
+        <!-- Display create button if user is logged in and has role 'Staff' or 'Admin' -->
+        {% if 'loggedin' in session and session.get('role') in ['Admin', 'Staff'] %}
+        <a href="{{ url_for('staff.guide_create') }}" type="button" class="btn btn-outline-primary" id="homebutton"aria-pressed="true"">Create +</a> </h2>
+        {% endif %}
+    </div>
+    
+</div>
+
+
+{% include 'guide_pest_directory.html' %}
+{% include 'guide_weed_directory.html' %}
 {% endblock %}
