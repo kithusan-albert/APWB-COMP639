@@ -1,7 +1,7 @@
 # These details are available on the first MySQL Workbench screen
 # Usually called 'Local Instance'
-dbuser = "root" #PUT YOUR MySQL username here - usually root
-dbpass = "Yellow_107" #PUT YOUR PASSWORD HERE
-dbhost = "localhost" 
-dbport = "3306"
-dbname = "biosecurity"
+dbuser = "kithusanalbert" # Your MySQL username - likely 'root'
+dbpass = "Yellow_107" # ---- PUT YOUR PASSWORD HERE ----
+dbhost = "kithusanalbert.mysql.pythonanywhere-services.com" # Python anywhere SQL
+dbport = "3036"
+dbname = "kithusanalbert$motorkhana"
