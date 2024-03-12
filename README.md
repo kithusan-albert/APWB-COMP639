@@ -6,16 +6,16 @@ Agronomists have the option to manage their own accounts and personal informatio
 The web app includes staff and admin roles, which provide options to manage guides and other users. 
 Staff members have access to manage agronomists profiles and guides only, while administrators have access to the entire system.
 
-Login information for different types of users: \n
+Login information for different types of users:
 
-Agronomists \n
-- Username: user1, user2, user3 \n
-Password: Yellow_107 \n
+Agronomists  
+- Username: user1, user2, user3  
+- Password: Yellow_107  
 
-Staff: \n
-- Username: staff1, staff2, staff3 \n
-- Password: Green_107 \n
+Staff:  
+- Username: staff1, staff2, staff3  
+- Password: Green_107  
 
-Administrator \n
-- Username: admin \n
-- Password: Blue_107 \n
+Administrator  
+- Username: admin  
+- Password: Blue_107 
