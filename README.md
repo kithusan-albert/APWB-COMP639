@@ -9,13 +9,13 @@ Staff members have access to manage agronomists profiles and guides only, while 
 Login information for different types of users: \n
 
 Agronomists \n
-- Username: user1, user2, user3\n
-Password: Yellow_107\n
+- Username: user1, user2, user3 \n
+Password: Yellow_107 \n
 
-Staff:\n
-- Username: staff1, staff2, staff3\n
-- Password: Green_107\n
+Staff: \n
+- Username: staff1, staff2, staff3 \n
+- Password: Green_107 \n
 
-Administrator\n
-- Username: admin\n
-- Password: Blue_107\n
+Administrator \n
+- Username: admin \n
+- Password: Blue_107 \n
